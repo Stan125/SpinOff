@@ -1570,11 +1570,22 @@ function zoneLabel(track) {
 function formatLastPlayed(iso) {
   if (!iso) return 'Never played';
   var then = new Date(iso);
-  var days = Math.floor((Date.now() - then) / 86400000);
-  if (days === 0) return 'Last played: Today';
-  if (days === 1) return 'Last played: Yesterday';
-  if (days < 7)  return 'Last played: ' + days + ' days ago';
-  return 'Last played: ' + then.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  if (isNaN(then)) return 'Never played';
+  var now = new Date();
+  // Calendar-day difference (local time), not elapsed 24h periods
+  var startOf = function(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  var days = Math.round((startOf(now) - startOf(then)) / 86400000);
+  var time = then.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  var day;
+  if (days === 0)      day = 'Today';
+  else if (days === 1) day = 'Yesterday';
+  else if (days > 1 && days < 7) day = days + ' days ago';
+  else {
+    var opts = { day: 'numeric', month: 'short' };
+    if (then.getFullYear() !== now.getFullYear()) opts.year = 'numeric';
+    day = then.toLocaleDateString(undefined, opts);
+  }
+  return 'Last played: ' + day + ', ' + time;
 }
 
 function formatTime(secs) {
