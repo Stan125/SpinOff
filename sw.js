@@ -1,4 +1,4 @@
-const CACHE = 'spinoff-v29';
+const CACHE = 'spinoff-v30';
 const STATIC = [
   './',
   './index.html',

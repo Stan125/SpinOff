@@ -1576,12 +1576,13 @@ function formatLastPlayed(iso) {
   var startOf = function(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
   var days = Math.round((startOf(now) - startOf(then)) / 86400000);
   var time = then.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  var weekday = then.toLocaleDateString(undefined, { weekday: 'long' });
   var day;
-  if (days === 0)      day = 'Today';
-  else if (days === 1) day = 'Yesterday';
-  else if (days > 1 && days < 7) day = days + ' days ago';
+  if (days === 0)      day = 'Today (' + weekday + ')';
+  else if (days === 1) day = 'Yesterday (' + weekday + ')';
+  else if (days > 1 && days < 7) day = days + ' days ago (' + weekday + ')';
   else {
-    var opts = { day: 'numeric', month: 'short' };
+    var opts = { weekday: 'short', day: 'numeric', month: 'short' };
     if (then.getFullYear() !== now.getFullYear()) opts.year = 'numeric';
     day = then.toLocaleDateString(undefined, opts);
   }
